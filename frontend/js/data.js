@@ -1,8 +1,6 @@
 /**
  * All site content lives here.
  * area:    used by the filter on the projects page
- * image:   picture in frontend/img; projects without one are listed under "More work"
- * result:  one line shown on the card
  * ledger:  short key facts [label, value]
  * details: case-study sections [heading, text]
  * links:   leave a link out when there is nothing public to open
@@ -15,10 +13,8 @@ const PROJECTS = [
     title: 'MeshJoin Real-Time Platform',
     status: 'Completed',
     area: 'Data engineering',
+    featured: true,
     summary: 'Two pipelines and one dashboard: a sales stream joined with master data into a MySQL warehouse, and change data capture from a bank database into DuckDB.',
-    image: 'meshjoin.svg',
-    alt: 'Diagram: sales stream and master data join into a MySQL warehouse, bank changes go to DuckDB, and both feed a dashboard',
-    result: '541,909 raw rows processed in 5.4 minutes on an 8 GB laptop.',
     tags: ['Python', 'MySQL', 'DuckDB', 'Streamlit', 'Docker'],
     ledger: [['raw rows in one run', '541,909'], ['full run', '5.4 min, 8 GB laptop'], ['quality checks', '9 after every load']],
     details: [
@@ -34,10 +30,8 @@ const PROJECTS = [
     title: 'GeoCrop',
     status: 'Final-year project, in progress',
     area: 'Data engineering',
+    featured: true,
     summary: 'A crop monitoring platform that turns Sentinel-2 satellite images into cropland and crop-type layers on a web map.',
-    image: 'geocrop.jpg',
-    alt: 'GeoCrop live map with coloured crop types over satellite imagery',
-    result: 'Data for one screen cut from 43.3 MB to 337 KB.',
     tags: ['FastAPI', 'React', 'PostGIS', 'Celery', 'Docker'],
     ledger: [['data for one screen', '43.3 MB to 337 KB'], ['cold map tile', '47 ms median'], ['one full run', '57–63 s to about 38 s']],
     details: [
@@ -53,10 +47,8 @@ const PROJECTS = [
     title: 'BRMA: Memory Audit for Intrusion Detection',
     status: 'Research paper',
     area: 'Research',
+    featured: true,
     summary: 'A method that finds and removes poisoned records from the replay memory of a federated intrusion detection system.',
-    image: 'brma.jpg',
-    alt: 'Charts of attack effect for BRMA and other defences',
-    result: 'Attack effect on CIC-IDS2017 cut from 0.586 to 0.0006.',
     tags: ['Python', 'Federated learning', 'Security', 'Statistics'],
     ledger: [['experiment runs', '2,715'], ['attack effect, CIC-IDS2017', '0.586 to 0.0006'], ['genuine records removed', '4.5–4.9%']],
     details: [
@@ -72,10 +64,8 @@ const PROJECTS = [
     title: 'Crop-Type Model',
     status: 'First GPU runs completed',
     area: 'Machine learning',
+    featured: true,
     summary: 'Training, tuning and packaging of the GeoCrop model that predicts one of 34 crop classes for each pixel from seven monthly satellite images.',
-    image: 'crop-type.jpg',
-    alt: 'Close view of predicted crop types, one colour per crop',
-    result: 'Best of six models: 0.699 macro F1 across 34 classes.',
     tags: ['PyTorch', 'Optuna', 'Time series', 'Remote sensing'],
     ledger: [['models compared', '6'], ['best macro F1', '0.699 (TempCNN)'], ['held-out test pixels', '400,000']],
     details: [
@@ -90,10 +80,8 @@ const PROJECTS = [
     title: 'ShopWave Online Store',
     status: 'Completed',
     area: 'Web',
+    featured: true,
     summary: 'A Django store with search, coupons, order tracking and reviews, a staff dashboard, and a REST API for every feature.',
-    image: 'shopwave.jpg',
-    alt: 'ShopWave store home page',
-    result: '55 automated tests and a documented API.',
     tags: ['Django', 'REST API', 'Bootstrap', 'JavaScript'],
     ledger: [['automated tests', '55'], ['API', 'token login, Swagger docs'], ['staff tools', 'sales charts, orders, payments']],
     details: [
@@ -108,10 +96,8 @@ const PROJECTS = [
     title: 'Heartbeat to Heatmap',
     status: 'Coursework, Data Mining',
     area: 'Machine learning',
+    featured: true,
     summary: 'Clustering, ensemble models and neural networks on heart-disease data, with a Streamlit screening demo.',
-    image: 'heartbeat.jpg',
-    alt: 't-SNE plot of patients with and without heart disease',
-    result: 'A learning project, not a medical device.',
     tags: ['scikit-learn', 'XGBoost', 'SHAP', 'Keras', 'Streamlit'],
     ledger: [['data', 'UCI Heart Disease, MNIST'], ['explanations', 'SHAP'], ['use', 'education only']],
     details: [
@@ -192,9 +178,6 @@ const PROJECTS = [
     status: 'Live',
     area: 'Web',
     summary: 'A short quiz on staying safe in floods, heatwaves and thunderstorms in Switzerland, with links to official guidance.',
-    image: 'weather-quiz.jpg',
-    alt: 'Weather quiz start page with three scenarios',
-    result: 'Works with keyboard and screen reader, with no libraries.',
     tags: ['JavaScript', 'Accessibility'],
     ledger: [['scenarios', '3'], ['content', 'one editable JSON file'], ['access', 'keyboard, screen reader']],
     details: [['Approach', 'All questions live in one JSON file, so the content can change without touching the code.']],

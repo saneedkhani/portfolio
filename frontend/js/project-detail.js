@@ -15,20 +15,13 @@ document.addEventListener('DOMContentLoaded', () => {
     .join('');
   const links = projectLinks(project);
 
-  const facts = project.ledger
-    .map(([k, v]) => `<div class="row"><span>${k}</span><span>${v}</span></div>`)
-    .join('');
-
   mount.innerHTML = `
     <a href="projects.html" class="back-link">← All projects</a>
+    <span class="card-status">${project.status}</span>
     <h1>${project.title}</h1>
     <p class="lead">${project.summary}</p>
-    <div class="actions">${links || '<p>The code for this project is not public.</p>'}</div>
-    ${project.image ? `<img class="detail-image" src="../img/${project.image}" alt="${project.alt}" width="1280" height="800" />` : ''}
-    <div class="facts">
-      <div class="row"><span>status</span><span>${project.status}</span></div>
-      ${facts}
-      <div class="row"><span>built with</span><span>${project.tags.join(', ')}</span></div>
-    </div>
+    <div class="card-tags">${tagList(project)}</div>
+    <div class="card-ledger">${ledgerRows(project)}</div>
+    <div class="card-links">${links || '<span>The code for this project is not public.</span>'}</div>
     ${sections}`;
 });
