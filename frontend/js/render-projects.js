@@ -1,54 +1,51 @@
-/** Project cards, project links and the area filter. Content comes from data.js. */
+/** Project cards, the "More work" list and the area filter. Content comes from data.js. */
 const LINK_LABELS = { demo: 'Live demo', paper: 'Paper', notebook: 'Notebook', github: 'GitHub' };
+const detailUrl = (p) => `project-detail.html?slug=${p.slug}`;
 
 function projectLinks(project) {
   return Object.entries(LINK_LABELS)
     .filter(([key]) => project.links[key])
-    .map(([key, label]) => `<a href="${project.links[key]}" target="_blank" rel="noopener">${label}</a>`)
+    .map(([key, label]) => `<a class="btn" href="${project.links[key]}" target="_blank" rel="noopener">${label}</a>`)
     .join('');
 }
 
-const tagList = (project) => project.tags.map((t) => `<span class="tag">${t}</span>`).join('');
+const cardTemplate = (p) => `
+  <a class="card" href="${detailUrl(p)}">
+    <img src="../img/${p.image}" alt="${p.alt}" width="1280" height="800" />
+    <div class="card-body">
+      <h3>${p.title}</h3>
+      <p>${p.summary}</p>
+      <p class="card-result">${p.result}</p>
+      <p class="card-tools">${p.tags.join(', ')}</p>
+    </div>
+  </a>`;
 
-const ledgerRows = (project) =>
-  project.ledger.map(([k, v]) => `<div class="row"><span>${k}</span><span>${v}</span></div>`).join('');
-
-function cardTemplate(project) {
-  return `
-    <article class="card">
-      <span class="card-status">${project.status}</span>
-      <h3><a href="project-detail.html?slug=${project.slug}">${project.title}</a></h3>
-      <p>${project.summary}</p>
-      <div class="card-tags">${tagList(project)}</div>
-      <div class="card-ledger">${ledgerRows(project)}</div>
-      <div class="card-links">
-        <a href="project-detail.html?slug=${project.slug}" aria-label="Details of ${project.title}">Details</a>
-        ${projectLinks(project)}
-      </div>
-    </article>`;
-}
+const rowTemplate = (p) => `
+  <li><a href="${detailUrl(p)}"><h3>${p.title}</h3><p>${p.summary}</p></a></li>`;
 
 document.addEventListener('DOMContentLoaded', () => {
   const grid = document.querySelector('[data-project-grid]');
   if (!grid) return;
-  const show = (list) => { grid.innerHTML = list.map(cardTemplate).join(''); };
-  show(grid.dataset.projectGrid === 'featured' ? PROJECTS.filter((p) => p.featured) : PROJECTS);
+  const list = document.querySelector('[data-project-list]');
+
+  const show = (projects) => {
+    grid.innerHTML = projects.filter((p) => p.image).map(cardTemplate).join('');
+    if (!list) return;
+    const rest = projects.filter((p) => !p.image);
+    list.innerHTML = rest.length ? `<h2>More work</h2><ul class="project-list">${rest.map(rowTemplate).join('')}</ul>` : '';
+  };
+  show(PROJECTS);
 
   const bar = document.querySelector('[data-filter-bar]');
   if (!bar) return;
-  const count = (area) => PROJECTS.filter((p) => p.area === area).length;
-  const areas = [...new Set(PROJECTS.map((p) => p.area))];
-  bar.innerHTML = [['All', PROJECTS.length], ...areas.map((a) => [a, count(a)])]
-    .map(([a, n], i) => `<button class="filter-btn ${i ? '' : 'active'}" aria-pressed="${!i}" data-area="${a}">${a} (${n})</button>`)
+  const inArea = (area) => (area === 'All' ? PROJECTS : PROJECTS.filter((p) => p.area === area));
+  bar.innerHTML = ['All', ...new Set(PROJECTS.map((p) => p.area))]
+    .map((a, i) => `<button class="filter-btn" aria-pressed="${!i}" data-area="${a}">${a} (${inArea(a).length})</button>`)
     .join('');
   bar.addEventListener('click', (e) => {
     const btn = e.target.closest('.filter-btn');
     if (!btn) return;
-    bar.querySelectorAll('.filter-btn').forEach((b) => {
-      b.classList.toggle('active', b === btn);
-      b.setAttribute('aria-pressed', b === btn);
-    });
-    const area = btn.dataset.area;
-    show(area === 'All' ? PROJECTS : PROJECTS.filter((p) => p.area === area));
+    bar.querySelectorAll('.filter-btn').forEach((b) => b.setAttribute('aria-pressed', b === btn));
+    show(inArea(btn.dataset.area));
   });
 });
