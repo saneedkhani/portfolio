@@ -1,10 +1,4 @@
-/* =========================================================
-   BASE — tokens, reset, typography
-   Design concept: "index ledger" — the visual language of a
-   search index / benchmark log, since the subject's real work
-   is retrieval systems (FAISS, HNSW, RAG). Cards read like
-   catalog records; stats read like terminal output.
-   ========================================================= */
+/* BASE: tokens, reset, typography */
 
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
@@ -16,8 +10,8 @@
   --border:    #2A2E38;
   --border-hi: #3A3F4C;
   --text:      #E9E7E2;
-  --text-muted:#8B8F9B;
-  --text-dim:  #5B5F6B;
+  --text-muted:#A3A7B3;
+  --text-dim:  #8B8F9B;
   --accent:    #E8A33D; /* amber — primary / active record */
   --accent-2:  #4FA8A0; /* muted teal — tags, secondary data */
   --accent-rgb: 232, 163, 61;
@@ -72,19 +66,12 @@ h1, h2, h3, h4 {
   line-height: 1.15;
 }
 
-h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: clamp(2rem, 4.6vw, 3.4rem); }
 h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
 h3 { font-size: 1.25rem; }
 
 p { color: var(--text-muted); }
-
-.eyebrow {
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
 
 .container {
   max-width: var(--maxw);

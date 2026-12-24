@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub stats | Saneed Ullah</title>
+  <meta name="description" content="GitHub activity, languages and recent repositories of Saneed Ullah." />
+  <link rel="icon" type="image/png" href="../favicon/icon.png" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/layout.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="navbar-brand">Saneed Ullah</a>
+      <div class="navbar-links" id="menu">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="skills.html">Skills</a>
+        <a href="stats.html" aria-current="page">Stats</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <button class="navbar-toggle" aria-label="Menu" aria-controls="menu" aria-expanded="false">☰</button>
+    </div>
+  </nav>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1>GitHub stats</h1>
+        <p class="lead" data-stat="updated"></p>
+        <div class="stat-tiles" data-stat="tiles"></div>
+
+        <section class="stat-block">
+          <h2>Contributions</h2>
+          <p class="calendar-tip" aria-live="off">Point at a day to see its count.</p>
+          <div class="calendar-scroll" tabindex="0" role="region" aria-label="Contribution calendar. The table below gives the counts per month."><div class="calendar" data-stat="calendar"></div></div>
+          <div class="calendar-key">Fewer <i class="day l0"></i><i class="day l1"></i><i class="day l2"></i><i class="day l3"></i><i class="day l4"></i> More</div>
+          <details><summary>Counts per month</summary>
+            <table><thead><tr><th>Month</th><th>Contributions</th></tr></thead><tbody data-stat="months"></tbody></table>
+          </details>
+        </section>
+
+        <section class="stat-block">
+          <h2>Languages</h2>
+          <p>Share of code by size. Notebooks, LaTeX documents and internship starter code are left out.</p>
+          <div class="bars" data-stat="languages"></div>
+        </section>
+
+        <section class="stat-block">
+          <h2>Recently updated</h2>
+          <div class="table-scroll"><table><thead><tr><th>Repository</th><th>Main language</th><th>Last push</th></tr></thead><tbody data-stat="recent"></tbody></table></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span class="footer-meta">© 2026 Saneed Ullah</span>
+      <div class="footer-links">
+        <a href="https://github.com/saneedkhani">GitHub</a>
+        <a href="https://www.linkedin.com/in/saneed-ullah-7596352a4/">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/stats-snapshot.js"></script>
+  <script src="../js/stats.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

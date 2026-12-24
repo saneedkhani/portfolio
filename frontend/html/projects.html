@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Saneed Ullah</title>
+  <meta name="description" content="Data engineering, machine learning, research and web projects by Saneed Ullah." />
   <link rel="icon" type="image/png" href="../favicon/icon.png" />
-  <title>Projects — Saneed</title>
   <link rel="stylesheet" href="../css/base.css" />
   <link rel="stylesheet" href="../css/layout.css" />
   <link rel="stylesheet" href="../css/components.css" />
@@ -13,39 +14,36 @@
 
   <nav class="navbar">
     <div class="container">
-      <a href="index.html" class="navbar-brand"><span class="dot"></span>SANEED.LOG</a>
-      <div class="navbar-links">
+      <a href="index.html" class="navbar-brand">Saneed Ullah</a>
+      <div class="navbar-links" id="menu">
         <a href="index.html">Home</a>
         <a href="projects.html" aria-current="page">Projects</a>
+        <a href="skills.html">Skills</a>
+        <a href="stats.html">Stats</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
       </div>
-      <button class="navbar-toggle" aria-label="Toggle menu">☰</button>
+      <button class="navbar-toggle" aria-label="Menu" aria-controls="menu" aria-expanded="false">☰</button>
     </div>
   </nav>
 
-  <header class="section" style="padding-bottom: 40px;">
-    <div class="container">
-      <div class="eyebrow">Full index — IDX/01–08</div>
-      <h1 style="margin: 12px 0 8px;">All projects</h1>
-      <p style="max-width: 56ch;">Every record, filterable by tag. Case studies cover the problem, approach, stack, and results.</p>
-    </div>
-  </header>
-
-  <section class="section" style="padding-top: 0;">
-    <div class="container">
-      <div class="filter-bar" data-filter-bar style="margin-bottom: 32px;"></div>
-      <div class="project-grid" data-project-grid></div>
-    </div>
-  </section>
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1>Projects</h1>
+        <p class="lead">Open a project for the problem, the approach and the result.</p>
+        <div class="filter-bar" data-filter-bar role="group" aria-label="Filter by area"></div>
+        <div class="project-grid" data-project-grid></div>
+      </div>
+    </section>
+  </main>
 
   <footer class="footer">
     <div class="container">
-      <span class="footer-meta">© 2026 · Portfolio compiled from IDX/01–08</span>
+      <span class="footer-meta">© 2026 Saneed Ullah</span>
       <div class="footer-links">
         <a href="https://github.com/saneedkhani">GitHub</a>
         <a href="https://www.linkedin.com/in/saneed-ullah-7596352a4/">LinkedIn</a>
-        <a href="contact.html">Contact</a>
       </div>
     </div>
   </footer>
